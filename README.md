@@ -169,6 +169,42 @@ Summarize all evaluated runs (mean ± SD over seeds, and the share of prediction
 python scripts/summarize.py --exp_root data/experiments
 ```
 
+## Pretrained model
+
+`weights/` holds one trained ZarNet model for testing: the main-split model trained with seed 0.
+Its test accuracy equals the mean of the paper's three seeds. The folder contains:
+- `zarnet_fp32.pth`, the PyTorch checkpoint;
+- `zarnet_int8_perchannel.onnx` and `zarnet_int8_pertensor.onnx`, the static INT8 models built by
+  `scripts/evaluate.py --int8`;
+- `test_metrics.json`, the full evaluation output;
+- `SHA256SUMS`, the checksums.
+
+On the 300 test images, test accuracy is 90.7% in FP32, 90.7% with INT8 per-tensor and 90.7% with
+INT8 per-channel.
+
+Load a checkpoint in PyTorch:
+
+```python
+import torch
+from zarnet import build_model
+
+ck = torch.load("weights/zarnet_fp32.pth", map_location="cpu", weights_only=False)
+model = build_model().eval()
+model.load_state_dict(ck["model_state_dict"])
+```
+
+Run the INT8 model with ONNX Runtime. The input is a 224 x 224 RGB image, resized to 256 and
+center-cropped, with ImageNet normalization, shape `(N, 3, 224, 224)`:
+
+```python
+import onnxruntime as ort
+sess = ort.InferenceSession("weights/zarnet_int8_perchannel.onnx")
+logits = sess.run(None, {"input": x})[0]  # x: float32 numpy array
+```
+
+Score a released checkpoint on your rebuilt data with
+`python scripts/evaluate.py --ckpt weights/zarnet_fp32.pth --exp_dir data/experiments/main`.
+
 ## Reproduction check
 
 We tested this code against the code that produced the paper:

@@ -1,7 +1,13 @@
-# images, prepared splits, runs and weights are never committed
+# images, prepared splits and runs are never committed; the released model lives in weights/
 data/
 *.pth
 *.onnx
+!weights/*.pth
+!weights/*.onnx
+
+# local tooling
+CLAUDE.md
+.claude/
 __pycache__/
 *.egg-info/
 .venv/

@@ -1,0 +1,364 @@
+{
+  "seed": 0,
+  "fold": "balanced",
+  "tau": 0.9,
+  "variants": {
+    "fp32": {
+      "info": {},
+      "sets": {
+        "valid": {
+          "n": 561,
+          "accuracy": 0.946524064171123,
+          "macro_f1": 0.9387524563720276,
+          "recall": {
+            "black_rust": 0.8695652173913043,
+            "brown_rust": 0.9575757575757575,
+            "healthy": 0.9415584415584416,
+            "septoria": 1.0,
+            "yellow_rust": 0.9392265193370166
+          },
+          "predicted_as": {
+            "black_rust": {
+              "black_rust": 0.8695652173913043,
+              "brown_rust": 0.08695652173913043,
+              "healthy": 0.0,
+              "septoria": 0.0,
+              "yellow_rust": 0.043478260869565216
+            },
+            "brown_rust": {
+              "black_rust": 0.012121212121212121,
+              "brown_rust": 0.9575757575757575,
+              "healthy": 0.01818181818181818,
+              "septoria": 0.006060606060606061,
+              "yellow_rust": 0.006060606060606061
+            },
+            "healthy": {
+              "black_rust": 0.0,
+              "brown_rust": 0.03896103896103896,
+              "healthy": 0.9415584415584416,
+              "septoria": 0.006493506493506494,
+              "yellow_rust": 0.012987012987012988
+            },
+            "septoria": {
+              "black_rust": 0.0,
+              "brown_rust": 0.0,
+              "healthy": 0.0,
+              "septoria": 1.0,
+              "yellow_rust": 0.0
+            },
+            "yellow_rust": {
+              "black_rust": 0.0,
+              "brown_rust": 0.027624309392265192,
+              "healthy": 0.027624309392265192,
+              "septoria": 0.0055248618784530384,
+              "yellow_rust": 0.9392265193370166
+            }
+          },
+          "ece_raw": 0.06585699282652976,
+          "ece_temp": 0.020255465292888086,
+          "temperature": 0.7689083227540527,
+          "tau": 0.9,
+          "coverage": 0.7896613190730838,
+          "selective_accuracy": 0.9909706546275395,
+          "confidently_wrong": 0.0071301247771836
+        },
+        "test": {
+          "n": 300,
+          "accuracy": 0.9066666666666666,
+          "macro_f1": 0.9056114353166912,
+          "recall": {
+            "black_rust": 0.7666666666666667,
+            "brown_rust": 0.8666666666666667,
+            "healthy": 0.9833333333333333,
+            "septoria": 0.95,
+            "yellow_rust": 0.9666666666666667
+          },
+          "predicted_as": {
+            "black_rust": {
+              "black_rust": 0.7666666666666667,
+              "brown_rust": 0.13333333333333333,
+              "healthy": 0.06666666666666667,
+              "septoria": 0.016666666666666666,
+              "yellow_rust": 0.016666666666666666
+            },
+            "brown_rust": {
+              "black_rust": 0.03333333333333333,
+              "brown_rust": 0.8666666666666667,
+              "healthy": 0.03333333333333333,
+              "septoria": 0.016666666666666666,
+              "yellow_rust": 0.05
+            },
+            "healthy": {
+              "black_rust": 0.0,
+              "brown_rust": 0.016666666666666666,
+              "healthy": 0.9833333333333333,
+              "septoria": 0.0,
+              "yellow_rust": 0.0
+            },
+            "septoria": {
+              "black_rust": 0.016666666666666666,
+              "brown_rust": 0.03333333333333333,
+              "healthy": 0.0,
+              "septoria": 0.95,
+              "yellow_rust": 0.0
+            },
+            "yellow_rust": {
+              "black_rust": 0.0,
+              "brown_rust": 0.016666666666666666,
+              "healthy": 0.016666666666666666,
+              "septoria": 0.0,
+              "yellow_rust": 0.9666666666666667
+            }
+          },
+          "ece_raw": 0.03308818956216178,
+          "ece_temp": 0.04960657735665639,
+          "temperature": 0.7689083227540527,
+          "tau": 0.9,
+          "coverage": 0.74,
+          "selective_accuracy": 0.963963963963964,
+          "confidently_wrong": 0.02666666666666667
+        }
+      }
+    },
+    "int8_pertensor": {
+      "info": {
+        "calibration_images": 300,
+        "file_mb": 1.384893
+      },
+      "sets": {
+        "valid": {
+          "n": 561,
+          "accuracy": 0.9411764705882353,
+          "macro_f1": 0.9228506592047229,
+          "recall": {
+            "black_rust": 0.782608695652174,
+            "brown_rust": 0.9575757575757575,
+            "healthy": 0.9415584415584416,
+            "septoria": 1.0,
+            "yellow_rust": 0.9337016574585635
+          },
+          "predicted_as": {
+            "black_rust": {
+              "black_rust": 0.782608695652174,
+              "brown_rust": 0.13043478260869565,
+              "healthy": 0.043478260869565216,
+              "septoria": 0.0,
+              "yellow_rust": 0.043478260869565216
+            },
+            "brown_rust": {
+              "black_rust": 0.012121212121212121,
+              "brown_rust": 0.9575757575757575,
+              "healthy": 0.01818181818181818,
+              "septoria": 0.006060606060606061,
+              "yellow_rust": 0.006060606060606061
+            },
+            "healthy": {
+              "black_rust": 0.0,
+              "brown_rust": 0.03896103896103896,
+              "healthy": 0.9415584415584416,
+              "septoria": 0.006493506493506494,
+              "yellow_rust": 0.012987012987012988
+            },
+            "septoria": {
+              "black_rust": 0.0,
+              "brown_rust": 0.0,
+              "healthy": 0.0,
+              "septoria": 1.0,
+              "yellow_rust": 0.0
+            },
+            "yellow_rust": {
+              "black_rust": 0.0055248618784530384,
+              "brown_rust": 0.027624309392265192,
+              "healthy": 0.027624309392265192,
+              "septoria": 0.0055248618784530384,
+              "yellow_rust": 0.9337016574585635
+            }
+          },
+          "ece_raw": 0.05931177039409915,
+          "ece_temp": 0.018172212038023123,
+          "temperature": 0.7689083227540527,
+          "tau": 0.9,
+          "coverage": 0.7825311942959001,
+          "selective_accuracy": 0.9908883826879271,
+          "confidently_wrong": 0.0071301247771836
+        },
+        "test": {
+          "n": 300,
+          "accuracy": 0.9066666666666666,
+          "macro_f1": 0.9062276040898991,
+          "recall": {
+            "black_rust": 0.7833333333333333,
+            "brown_rust": 0.8666666666666667,
+            "healthy": 0.9833333333333333,
+            "septoria": 0.9333333333333333,
+            "yellow_rust": 0.9666666666666667
+          },
+          "predicted_as": {
+            "black_rust": {
+              "black_rust": 0.7833333333333333,
+              "brown_rust": 0.13333333333333333,
+              "healthy": 0.06666666666666667,
+              "septoria": 0.0,
+              "yellow_rust": 0.016666666666666666
+            },
+            "brown_rust": {
+              "black_rust": 0.03333333333333333,
+              "brown_rust": 0.8666666666666667,
+              "healthy": 0.03333333333333333,
+              "septoria": 0.016666666666666666,
+              "yellow_rust": 0.05
+            },
+            "healthy": {
+              "black_rust": 0.0,
+              "brown_rust": 0.016666666666666666,
+              "healthy": 0.9833333333333333,
+              "septoria": 0.0,
+              "yellow_rust": 0.0
+            },
+            "septoria": {
+              "black_rust": 0.016666666666666666,
+              "brown_rust": 0.05,
+              "healthy": 0.0,
+              "septoria": 0.9333333333333333,
+              "yellow_rust": 0.0
+            },
+            "yellow_rust": {
+              "black_rust": 0.0,
+              "brown_rust": 0.016666666666666666,
+              "healthy": 0.016666666666666666,
+              "septoria": 0.0,
+              "yellow_rust": 0.9666666666666667
+            }
+          },
+          "ece_raw": 0.042181735038757294,
+          "ece_temp": 0.0535571391383807,
+          "temperature": 0.7689083227540527,
+          "tau": 0.9,
+          "coverage": 0.71,
+          "selective_accuracy": 0.9577464788732394,
+          "confidently_wrong": 0.03
+        }
+      }
+    },
+    "int8_perchannel": {
+      "info": {
+        "calibration_images": 300,
+        "file_mb": 1.540713
+      },
+      "sets": {
+        "valid": {
+          "n": 561,
+          "accuracy": 0.9447415329768271,
+          "macro_f1": 0.9342988782752641,
+          "recall": {
+            "black_rust": 0.8695652173913043,
+            "brown_rust": 0.9575757575757575,
+            "healthy": 0.9415584415584416,
+            "septoria": 1.0,
+            "yellow_rust": 0.9337016574585635
+          },
+          "predicted_as": {
+            "black_rust": {
+              "black_rust": 0.8695652173913043,
+              "brown_rust": 0.08695652173913043,
+              "healthy": 0.0,
+              "septoria": 0.0,
+              "yellow_rust": 0.043478260869565216
+            },
+            "brown_rust": {
+              "black_rust": 0.012121212121212121,
+              "brown_rust": 0.9575757575757575,
+              "healthy": 0.01818181818181818,
+              "septoria": 0.006060606060606061,
+              "yellow_rust": 0.006060606060606061
+            },
+            "healthy": {
+              "black_rust": 0.0,
+              "brown_rust": 0.03896103896103896,
+              "healthy": 0.9415584415584416,
+              "septoria": 0.006493506493506494,
+              "yellow_rust": 0.012987012987012988
+            },
+            "septoria": {
+              "black_rust": 0.0,
+              "brown_rust": 0.0,
+              "healthy": 0.0,
+              "septoria": 1.0,
+              "yellow_rust": 0.0
+            },
+            "yellow_rust": {
+              "black_rust": 0.0055248618784530384,
+              "brown_rust": 0.027624309392265192,
+              "healthy": 0.027624309392265192,
+              "septoria": 0.0055248618784530384,
+              "yellow_rust": 0.9337016574585635
+            }
+          },
+          "ece_raw": 0.07039484445424005,
+          "ece_temp": 0.018500515962029555,
+          "temperature": 0.7689083227540527,
+          "tau": 0.9,
+          "coverage": 0.7718360071301248,
+          "selective_accuracy": 0.9907621247113164,
+          "confidently_wrong": 0.0071301247771836
+        },
+        "test": {
+          "n": 300,
+          "accuracy": 0.9066666666666666,
+          "macro_f1": 0.9062276040898991,
+          "recall": {
+            "black_rust": 0.7833333333333333,
+            "brown_rust": 0.8666666666666667,
+            "healthy": 0.9833333333333333,
+            "septoria": 0.9333333333333333,
+            "yellow_rust": 0.9666666666666667
+          },
+          "predicted_as": {
+            "black_rust": {
+              "black_rust": 0.7833333333333333,
+              "brown_rust": 0.13333333333333333,
+              "healthy": 0.06666666666666667,
+              "septoria": 0.0,
+              "yellow_rust": 0.016666666666666666
+            },
+            "brown_rust": {
+              "black_rust": 0.03333333333333333,
+              "brown_rust": 0.8666666666666667,
+              "healthy": 0.03333333333333333,
+              "septoria": 0.016666666666666666,
+              "yellow_rust": 0.05
+            },
+            "healthy": {
+              "black_rust": 0.0,
+              "brown_rust": 0.016666666666666666,
+              "healthy": 0.9833333333333333,
+              "septoria": 0.0,
+              "yellow_rust": 0.0
+            },
+            "septoria": {
+              "black_rust": 0.016666666666666666,
+              "brown_rust": 0.05,
+              "healthy": 0.0,
+              "septoria": 0.9333333333333333,
+              "yellow_rust": 0.0
+            },
+            "yellow_rust": {
+              "black_rust": 0.0,
+              "brown_rust": 0.016666666666666666,
+              "healthy": 0.016666666666666666,
+              "septoria": 0.0,
+              "yellow_rust": 0.9666666666666667
+            }
+          },
+          "ece_raw": 0.04049590547879542,
+          "ece_temp": 0.04782179514567058,
+          "temperature": 0.7689083227540527,
+          "tau": 0.9,
+          "coverage": 0.6966666666666667,
+          "selective_accuracy": 0.9617224880382775,
+          "confidently_wrong": 0.02666666666666667
+        }
+      }
+    }
+  }
+}
