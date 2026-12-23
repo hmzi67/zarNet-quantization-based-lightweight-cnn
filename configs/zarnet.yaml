@@ -1,0 +1,43 @@
+# ZarNet training recipe used in the paper (main split and leave-one-source-out folds).
+
+model:
+  num_classes: 5
+  input_size: 224
+  classes: [black_rust, brown_rust, healthy, septoria, yellow_rust]
+
+normalization: # ImageNet statistics
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+augmentation:
+  train:
+    resize: 224
+    random_resized_crop: 224
+    crop_scale: 0.3 # smallest area fraction of RandomResizedCrop
+    random_horizontal_flip: 0.5
+    random_vertical_flip: 0.5
+    random_rotation: 20
+    color_jitter: { brightness: 0.2, contrast: 0.2, saturation: 0.1, hue: 0.0 }
+  val_test:
+    resize: 256
+    center_crop: 224
+
+training:
+  epochs: 100
+  batch_size: 32
+  learning_rate: 0.001
+  optimizer: adamw
+  optimizer_params: { weight_decay: 0.0005 }
+  scheduler: cosine_warmup # linear warm-up, then cosine decay to 0 (per epoch)
+  scheduler_params: { warmup_epochs: 5 }
+  label_smoothing: 0.1
+  mixed_precision: true # CUDA only
+  num_workers: 4
+  sampler: class_source # equal weight per class, and per source within a class
+  min_cell: 30
+  early_stopping: { patience: 1000, min_delta: 0.001 } # effectively off: the best validation epoch is kept
+  clean_train_n: 1000 # fixed training images scored each epoch with the evaluation transform (curves)
+
+quantization:
+  calibration_per_class: 60
+  calibration_seed: 0

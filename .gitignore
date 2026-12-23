@@ -1,0 +1,7 @@
+# images, prepared splits, runs and weights are never committed
+data/
+*.pth
+*.onnx
+__pycache__/
+*.egg-info/
+.venv/

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zarnet"
+version = "1.0.0"
+description = "ZarNet: a quantization-robust lightweight CNN for wheat disease classification"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[tool.setuptools]
+packages = ["zarnet"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
